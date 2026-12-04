@@ -28,7 +28,7 @@ function limparErro(input, idMensagem) {
 
 function validarTelefone(valor) {
   const limpo = valor.trim();
-  if (!limpo || /[a-zA-Z]/.test(limpo)) {
+  if (!/^[\d\s()+-]+$/.test(limpo)) {
     return false;
   }
   const apenasNumeros = limpo.replace(/\D/g, "");
@@ -101,7 +101,7 @@ function validarDataNascimento(valor) {
   const mes = parseInt(mesStr, 10);
   const ano = parseInt(anoStr, 10);
 
-  if (mes < 1 || mes > 12 || dia < 1 || dia > 31) {
+  if (ano < 1900 || mes < 1 || mes > 12 || dia < 1 || dia > 31) {
     return false;
   }
 
@@ -165,4 +165,11 @@ form.addEventListener("submit", (event) => {
   if (formularioValido) {
     alert("Dados validados com sucesso!");
   }
+});
+
+
+[telefoneInput, emailInput, cpfInput, nascimentoInput].forEach((input) => {
+  input.addEventListener("input", () => {
+    limparErro(input, "erro-" + input.id);
+  });
 });
